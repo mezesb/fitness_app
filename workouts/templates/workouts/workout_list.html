@@ -1,0 +1,12 @@
+<h1>Adj hozzá edzést!</h1>
+<ul>
+    {% for workout in workouts %}
+        <li>
+            {{ workout.exercise.name }} - {{ workout.date }}
+            <a href="{% url 'workout_edit' workout.pk %}">Szerkesztés</a>
+            <a href="{% url 'workout_delete' workout.pk %}">Törlés</a>
+
+        </li>
+    {% endfor %}
+</ul>
+<a href="{% url 'add_workout' %}">Új edzés hozzáadása</a>
