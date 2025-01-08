@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Új edzés létrehozása</title>
+</head>
+<body>
+    <h1>Új edzés létrehozása</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Létrehozás</button>
+        <a href="{% url 'workouts' %}">Mégse</a>
+    </form>
+</body>
+</html>

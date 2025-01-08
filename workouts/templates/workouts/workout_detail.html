@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ workout.name }}</title>
+</head>
+<body>
+    <h1>{{ workout.name }}</h1>
+    <p>Időtartam: {{ workout.duration }} perc</p>
+    <p>Jegyzetek: {{ workout.notes }}</p>
+
+    <h2>Gyakorlatok</h2>
+    <ul>
+        {% for exercise in exercises %}
+            <li>{{ exercise.name }} - {{ exercise.repetitions }} ismétlés - {{ exercise.intensity }}</li>
+        {% empty %}
+            <p>Még nincsenek gyakorlatok hozzáadva.</p>
+        {% endfor %}
+    </ul>
+
+    <h2>Új gyakorlat hozzáadása</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Hozzáadás</button>
+    </form>
+
+    <a href="{% url 'workouts' %}">Vissza az edzésekhez</a>
+</body>
+</html>
