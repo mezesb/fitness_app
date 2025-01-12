@@ -84,7 +84,7 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 # Internationalization
-LANGUAGE_CODE = 'en-us'  # Ha magyar nyelvet szeretnél: 'hu'
+LANGUAGE_CODE = 'hu'  # Ha magyar nyelvet szeretnél: 'hu'
 TIME_ZONE = 'UTC'  # Ha magyar időzónát szeretnél: 'Europe/Budapest'
 USE_I18N = True
 USE_TZ = True

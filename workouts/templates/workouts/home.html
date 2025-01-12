@@ -1,12 +1,23 @@
 <!DOCTYPE html>
-<html lang="hu">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Üdvözlőoldal</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <title>Üdvözlet</title>
 </head>
 <body>
-    <h1>Üdv Sporttárs az online edzésnaplódban!</h1>
-    <p>A folytatáshoz <a href="{% url 'login' %}">lépj be</a>, vagy <a href="{% url 'signup' %}">regisztrálj</a>!</p>
+    <header>
+        <h1>Üdvözlünk a Fitness Appban!</h1>
+        <nav>
+            <a href="{% url 'workouts:login' %}">Bejelentkezés</a> | <a href="{% url 'workouts:signup' %}">Regisztráció</a>
+        </nav>
+    </header>
+    <main>
+        <p>Ez az alkalmazás lehetővé teszi az edzések nyilvántartását és gyakorlatok hozzáadását.</p>
+    </main>
+    <footer>
+        <p>&copy; 2025 Fitness App</p>
+    </footer>
 </body>
 </html>

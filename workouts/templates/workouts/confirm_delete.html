@@ -1,6 +1,16 @@
-<h1>Biztosan törölni szeretnéd?</h1>
-<form method="post">
-    {% csrf_token %}
-    <button type="submit">Igen, törlés</button>
-</form>
-<a href="{% url 'workout_list' %}">Vissza a listához</a>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edzés törlése</title>
+</head>
+<body>
+    <h1>Biztosan törölni szeretnéd az edzést: "{{ object.name }}"?</h1>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Igen, törlés</button>
+        <a href="{% url 'workouts:workout_list' %}">Mégse</a>
+    </form>
+</body>
+</html>

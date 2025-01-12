@@ -1,8 +1,16 @@
 from django.contrib import admin
+from .models import Workout, Exercise, ExerciseTemplate
 
-# Register your models here.
-from django.contrib import admin
-from .models import Exercise, Workout
+@admin.register(Workout)
+class WorkoutAdmin(admin.ModelAdmin):
+    list_display = ['name', 'created_at']
+    search_fields = ['name']
 
-admin.site.register(Exercise)
-admin.site.register(Workout)
+@admin.register(Exercise)
+class ExerciseAdmin(admin.ModelAdmin):
+    list_display = ['template', 'workout', 'intensity']
+    list_filter = ['intensity', 'workout']
+
+@admin.register(ExerciseTemplate)
+class ExerciseTemplateAdmin(admin.ModelAdmin):
+    list_display = ['name']

@@ -9,9 +9,28 @@
     <h1>Új edzés létrehozása</h1>
     <form method="post">
         {% csrf_token %}
-        {{ form.as_p }}
+        
+        <!-- Edzés típusának megadása (pl. Push, Pull, stb.) -->
+        <label for="{{ form.workout_type.id_for_label }}">Edzés típusa</label>
+        {{ form.workout_type }}
+        
+        <!-- Edzés neve -->
+        <label for="{{ form.name.id_for_label }}">Edzés neve</label>
+        {{ form.name }}
+        
+        <!-- Edzés időtartama (perc) -->
+        <label for="{{ form.duration.id_for_label }}">Időtartam (perc)</label>
+        {{ form.duration }}
+        
+        <!-- Jegyzetek -->
+        <label for="{{ form.notes.id_for_label }}">Jegyzetek</label>
+        {{ form.notes }}
+        
+        <!-- Form végén a gomb -->
         <button type="submit">Létrehozás</button>
-        <a href="{% url 'workouts' %}">Mégse</a>
+        
+        <!-- Mégse link -->
+        <a href="{% url 'workouts:workout_list' %}">Mégse</a>
     </form>
 </body>
 </html>

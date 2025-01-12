@@ -1,23 +1,35 @@
 from django.db import models
+from django.contrib.auth.models import User
+from django.utils.timezone import now
 
-# Edzéseket reprezentáló modell
 class Workout(models.Model):
-    name = models.CharField(max_length=200, verbose_name="Edzés neve")  # Az edzés neve
-    date = models.DateField(auto_now_add=True, verbose_name="Dátum")  # Automatikus dátum az edzés létrehozásakor
-    duration = models.PositiveIntegerField(verbose_name="Időtartam (perc)")  # Az edzés teljes időtartama
-    notes = models.TextField(blank=True, null=True, verbose_name="Jegyzetek")  # Opcionális jegyzet
+    name = models.CharField(max_length=100)
+    notes = models.TextField(blank=True, null=True)
+    created_at = models.DateTimeField(default=now) 
 
     def __str__(self):
-        return f"{self.name} ({self.date})"
+        return self.name
 
-# Egy edzéshez tartozó gyakorlatok modellje
+class ExerciseTemplate(models.Model):
+    name = models.CharField(max_length=100)
+
+    def __str__(self):
+        return self.name
+
 class Exercise(models.Model):
-    workout = models.ForeignKey(Workout, related_name='exercises', on_delete=models.CASCADE, verbose_name="Edzés")
-    name = models.CharField(max_length=200, verbose_name="Gyakorlat neve")
-    repetitions = models.PositiveIntegerField(default=10, verbose_name="Ismétlések száma")  # Alapértelmezett érték 10
-    intensity = models.CharField(max_length=50, default="Közepes", verbose_name="Intenzitás")  # Alapértelmezett érték "Közepes"
-    notes = models.TextField(blank=True, null=True, verbose_name="Jegyzetek")
-
+    workout = models.ForeignKey(Workout, related_name='exercises', on_delete=models.CASCADE)
+    template = models.ForeignKey(ExerciseTemplate, on_delete=models.CASCADE)
+    repetitions = models.PositiveIntegerField()
+    sets = models.PositiveIntegerField()
+    intensity_choices = [
+        ('warmup', 'Bemelegítés'),
+        ('light', 'Gyenge'),
+        ('medium', 'Közepes'),
+        ('hard', 'Nehéz'),
+        ('pr', 'PR'),
+    ]
+    intensity = models.CharField(max_length=10, choices=intensity_choices)
+    notes = models.TextField(blank=True, null=True)
 
     def __str__(self):
-        return f"{self.name} ({self.workout.name})"
+        return f"{self.template.name} ({self.repetitions}x{self.sets})"

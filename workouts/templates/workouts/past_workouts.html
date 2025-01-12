@@ -1,71 +1,20 @@
 <!DOCTYPE html>
-<html lang="hu">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Korábbi Edzéseim</title>
-    <style>
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        table, th, td {
-            border: 1px solid #ccc;
-        }
-
-        th, td {
-            padding: 10px;
-            text-align: left;
-        }
-
-        .btn {
-            padding: 5px 10px;
-            margin: 5px;
-            text-decoration: none;
-            color: white;
-            background-color: #007BFF;
-            border-radius: 4px;
-        }
-
-        .btn-danger {
-            background-color: #dc3545;
-        }
-
-        .btn:hover {
-            background-color: #0056b3;
-        }
-    </style>
+    <title>Korábbi edzések</title>
 </head>
 <body>
-    <h1>Korábbi Edzéseim</h1>
-    <table>
-        <thead>
-            <tr>
-                <th>Edzés</th>
-                <th>Ismétlések</th>
-                <th>Időtartam</th>
-                <th>Intenzitás</th>
-                <th>Jegyzetek</th>
-                <th>Akciók</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for workout in workouts %}
-                <tr>
-                    <td>{{ workout.exercise }}</td>
-                    <td>{{ workout.repetitions }}</td>
-                    <td>{{ workout.duration }}</td>
-                    <td>{{ workout.intensity }}</td>
-                    <td>{{ workout.notes }}</td>
-                    <td>
-                        <a href="{% url 'update_workout' pk=workout.id %}">Szerkesztés</a>
-                        <a href="{% url 'workout_delete' pk=workout.id %}" class="btn btn-danger" onclick="return confirm('Biztosan törölni szeretnéd?')">Törlés</a>
-                    </td>
-                </tr>
-            {% endfor %}
-        </tbody>
-    </table>
-    <a href="{% url 'workout_list' %}" class="btn">Vissza a főoldalra</a>
+    <h1>Korábbi edzések</h1>
+    <ul>
+        {% for workout in workouts %}
+        <li>
+            <a href="{% url 'workouts:workout_detail' workout.id %}">{{ workout.name }}</a> 
+            ({{ workout.created_at }})
+        </li>
+        {% endfor %}
+    </ul>
+    <a href="{% url 'workouts:workout_list' %}">Vissza az aktuális edzésekhez</a>
 </body>
 </html>

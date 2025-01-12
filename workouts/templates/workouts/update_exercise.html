@@ -1,16 +1,17 @@
-<h1>Gyakorlat szerkesztése</h1>
-<form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Mentés</button>
-</form>
-<a href="{% url 'workout_list' %}">Vissza a listához</a>
-
-update_workout.html
-<h1>Edzés szerkesztése</h1>
-<form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Mentés</button>
-</form>
-<a href="{% url 'workout_list' %}">Vissza a listához</a>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gyakorlat módosítása</title>
+</head>
+<body>
+    <h1>Gyakorlat módosítása: {{ object.name }}</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Mentés</button>
+    </form>
+    <a href="{% url 'workouts:workout_detail' workout_id=object.workout.id %}">Vissza az edzéshez</a>
+</body>
+</html>

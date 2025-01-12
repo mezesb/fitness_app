@@ -1,159 +1,25 @@
-<!-- templates/add_workout.html -->
 <!DOCTYPE html>
-<html lang="hu">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edzés hozzáadása</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f9;
-            margin: 0;
-            padding: 0;
-        }
-
-        h1 {
-            text-align: center;
-            margin: 20px 0;
-            color: #333;
-        }
-
-        form {
-            max-width: 500px;
-            margin: 20px auto;
-            background: white;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-        }
-
-        label {
-            display: block;
-            margin: 10px 0 5px;
-            font-weight: bold;
-        }
-
-        input, select, textarea {
-            width: 100%;
-            padding: 8px;
-            margin-bottom: 15px;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-            box-sizing: border-box;
-        }
-
-        .form-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .info-btn {
-            background-color: #007BFF;
-            color: white;
-            border: none;
-            border-radius: 50%;
-            width: 24px;
-            height: 24px;
-            font-size: 16px;
-            text-align: center;
-            line-height: 24px;
-            cursor: pointer;
-            margin-left: 10px;
-        }
-
-        .info-btn:hover {
-            background-color: #0056b3;
-        }
-
-        .info-text {
-            display: none;
-            margin-left: 10px;
-            font-size: 0.9em;
-            color: gray;
-        }
-
-        .form-row:hover .info-text {
-            display: inline;
-        }
-
-        button[type="submit"] {
-            width: calc(50% - 10px);
-            padding: 10px;
-            background-color: #28a745;
-            color: white;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-        }
-
-        button[type="submit"]:hover {
-            background-color: #218838;
-        }
-
-        .btn-container {
-            display: flex;
-            justify-content: space-between;
-        }
-
-        a.cancel-btn {
-            width: calc(50% - 10px);
-            padding: 10px;
-            text-align: center;
-            background-color: #dc3545;
-            color: white;
-            text-decoration: none;
-            border-radius: 4px;
-            font-size: 1rem;
-            line-height: 1.5;
-        }
-
-        a.cancel-btn:hover {
-            background-color: #c82333;
-        }
-    </style>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <title>Új edzés hozzáadása</title>
 </head>
 <body>
-    <h1>Adj hozzá egy új edzést!</h1>
-    <form method="post">
-        {% csrf_token %}
-
-        <label for="exercise">Edzés:</label>
-        <div class="form-row">
-            {{ form.exercise }}
-        </div>
-
-        <label for="repetitions">Ismétlések:</label>
-        <div class="form-row">
-            {{ form.repetitions }}
-            <button type="button" class="info-btn">i</button>
-            <span class="info-text">1-100 közötti számot adhatsz meg.</span>
-        </div>
-
-        <label for="duration">Időtartam (perc):</label>
-        <div class="form-row">
-            {{ form.duration }}
-            <button type="button" class="info-btn">i</button>
-            <span class="info-text">1-60 perc között választhatsz.</span>
-        </div>
-
-        <label for="intensity">Intenzitás:</label>
-        <div class="form-row">
-            {{ form.intensity }}
-        </div>
-
-        <label for="notes">Jegyzetek (opcionális):</label>
-        <div class="form-row">
-            {{ form.notes }}
-            <button type="button" class="info-btn">i</button>
-            <span class="info-text">Maximum 1000 karaktert írhatsz be.</span>
-        </div>
-
-        <div class="btn-container">
-            <button type="submit">Hozzáadás</button>
-            <a href="{% url 'workout_list'%}" class="cancel-btn">Mégse</a>
-        </div>
-    </form>
+    <header>
+        <h1>Új edzés</h1>
+    </header>
+    <main>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Mentés</button>
+        </form>
+        <a href="{% url 'workouts:workout_list' %}">Vissza az edzésekhez</a>
+    </main>
+    <footer>
+        <p>&copy; 2025 Fitness App</p>
+    </footer>
 </body>
 </html>
