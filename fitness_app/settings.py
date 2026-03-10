@@ -20,8 +20,11 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    # Add your app here
-    'workouts',  # Regisztrálja a workouts alkalmazást
+    # A te appjaid:
+    'workouts',
+    # Formázás:
+    'crispy_forms',
+    'crispy_bootstrap5',
 ]
 
 MIDDLEWARE = [
@@ -58,12 +61,8 @@ WSGI_APPLICATION = 'fitness_app.wsgi.application'
 # Database
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'fitness_app',
-        'USER': 'root',
-        'PASSWORD': '04Achilleus!',
-        'HOST': 'localhost',
-        'PORT': '3306',
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
     }
 }
 
@@ -103,7 +102,10 @@ MEDIA_ROOT = BASE_DIR / 'media'  # A fájlok helyi tárolási helye
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # Felhasználói autentikáció beállításai
-LOGIN_REDIRECT_URL = '/workouts/'  # Irányítás az edzések listájához bejelentkezés után
-LOGOUT_REDIRECT_URL = '/'  # Irányítás a kezdőlapra kijelentkezés után
-LOGIN_URL = 'login'  # A bejelentkezési oldal URL-je
+# Felhasználói autentikáció beállításai - JAVÍTOTT
+LOGIN_URL = 'workouts:login'             # Ez javítja a "NoReverseMatch" hibát
+LOGIN_REDIRECT_URL = 'workouts:homepage' # Ez pedig biztosítja, hogy belépés után jó helyre vigyen
+LOGOUT_REDIRECT_URL = 'workouts:welcome_page' # Kilépés után a kezdőoldalra dob
 
+CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"
+CRISPY_TEMPLATE_PACK = "bootstrap5"

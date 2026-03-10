@@ -1,0 +1,65 @@
+{% extends 'workouts/base.html' %}
+{% block title %}Maezy Fitness – Üdvözlet{% endblock %}
+
+{% block content %}
+<div style="min-height: 72vh; display:flex; flex-direction:column; justify-content:center;">
+
+    <div class="row align-items-center g-5">
+        <div class="col-lg-7">
+            <p style="font-size:.8rem; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); font-weight:700; margin-bottom:.75rem;">
+                Edzésnapló &amp; Haladáskövetés
+            </p>
+            <h1 style="font-family:'Bebas Neue',sans-serif; font-size:clamp(3rem,8vw,6rem); line-height:.95; letter-spacing:2px; margin-bottom:1.5rem;">
+                ÉPÜL A<br>
+                <span style="color:var(--accent);">JOBB</span><br>
+                TESTED.
+            </h1>
+            <p style="color:var(--muted); font-size:1.05rem; max-width:480px; line-height:1.7; margin-bottom:2.5rem;">
+                Rögzítsd az edzéseidet, kövesd a fejlődésed és érd el a céljaidat a Maezy Fitness segítségével.
+            </p>
+            <div class="d-flex gap-3 flex-wrap">
+                <a href="{% url 'workouts:signup' %}" class="btn btn-primary btn-lg px-5" style="color:#0d0d0f; font-family:'Bebas Neue',sans-serif; letter-spacing:1px; font-size:1.1rem;">
+                    Kezdés ingyen
+                </a>
+                <a href="{% url 'workouts:login' %}" class="btn btn-secondary btn-lg px-4" style="font-family:'Bebas Neue',sans-serif; letter-spacing:1px; font-size:1.1rem;">
+                    Bejelentkezés
+                </a>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="row g-3">
+                {% for item in features %}{% endfor %}
+                <div class="col-6">
+                    <div class="card p-3" style="border-color: rgba(232,255,71,.15);">
+                        <div style="font-size:1.8rem; margin-bottom:.5rem;">🏋️</div>
+                        <div style="font-family:'Bebas Neue',sans-serif; font-size:1.05rem; letter-spacing:1px;">Edzések</div>
+                        <div style="font-size:.82rem; color:var(--muted);">Napló minden edzésről</div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="card p-3" style="border-color: rgba(232,255,71,.15);">
+                        <div style="font-size:1.8rem; margin-bottom:.5rem;">📈</div>
+                        <div style="font-family:'Bebas Neue',sans-serif; font-size:1.05rem; letter-spacing:1px;">Fejlődés</div>
+                        <div style="font-size:.82rem; color:var(--muted);">Haladás nyomon követése</div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="card p-3" style="border-color: rgba(232,255,71,.15);">
+                        <div style="font-size:1.8rem; margin-bottom:.5rem;">📋</div>
+                        <div style="font-family:'Bebas Neue',sans-serif; font-size:1.05rem; letter-spacing:1px;">Sablonok</div>
+                        <div style="font-size:.82rem; color:var(--muted);">Kész edzéstervek</div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="card p-3" style="border-color: rgba(232,255,71,.15);">
+                        <div style="font-size:1.8rem; margin-bottom:.5rem;">🎯</div>
+                        <div style="font-family:'Bebas Neue',sans-serif; font-size:1.05rem; letter-spacing:1px;">Célok</div>
+                        <div style="font-size:.82rem; color:var(--muted);">Céltudatos tervezés</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,99 @@
+{% extends 'workouts/base.html' %}
+{% block title %}Gyakorlat hozzáadása – Maezy Fitness{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10">
+
+        <!-- Edzés fejléc -->
+        <div class="page-header">
+            <h2>{{ workout.name }}</h2>
+            <p style="color:var(--muted); margin:0; font-size:.88rem;">
+                {{ workout.created_at|date:"Y. m. d." }}
+                {% if workout.notes %} &mdash; {{ workout.notes }}{% endif %}
+            </p>
+        </div>
+
+        <!-- Jelenlegi gyakorlatok -->
+        <h5 style="font-family:'Bebas Neue',sans-serif; letter-spacing:1px; font-size:1.2rem; margin-bottom:1rem;">
+            Hozzáadott gyakorlatok
+        </h5>
+
+        {% if exercises.exists %}
+        <div class="card mb-4">
+            <ul class="list-group list-group-flush">
+                {% for exercise in exercises %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <div>
+                        <span style="font-weight:600;">{{ exercise.template.name }}</span>
+                        <span style="color:var(--muted); font-size:.85rem; margin-left:.75rem;">
+                            {{ exercise.sets.count }} sorozat
+                        </span>
+                        {% if exercise.sets.first %}
+                        <span style="color:var(--muted); font-size:.85rem;">
+                            &middot; {{ exercise.sets.first.repetitions }} ism. &middot; {{ exercise.sets.first.weight }} kg
+                        </span>
+                        {% endif %}
+                    </div>
+                    <form method="post" action="{% url 'workouts:delete_exercise' exercise.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Törlés</button>
+                    </form>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% else %}
+        <div class="alert alert-info mb-4">Még nincs gyakorlat hozzáadva. Add hozzá az elsőt!</div>
+        {% endif %}
+
+        <!-- Új gyakorlat form -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0" style="font-family:'Bebas Neue',sans-serif; letter-spacing:1px; font-size:1.15rem;">
+                    Új gyakorlat hozzáadása
+                </h5>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label">Gyakorlat neve</label>
+                        {{ form.template }}
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label">Sorozatok</label>
+                            {{ form.sets }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Ismétlések</label>
+                            {{ form.repetitions }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Súly (kg)</label>
+                            <input type="number" name="weight" step="0.5" class="form-control" required placeholder="pl. 60">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary mt-3"
+                            style="color:#0d0d0f; font-weight:700;">
+                        + Gyakorlat hozzáadása
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Navigáció -->
+        <div class="d-flex gap-2">
+            <a href="{% url 'workouts:homepage' %}" class="btn btn-success"
+               style="font-family:'Bebas Neue',sans-serif; letter-spacing:1px;">
+                ✓ Edzés mentése, főoldalra
+            </a>
+            <a href="{% url 'workouts:new_workout' %}" class="btn btn-secondary">
+                ← Vissza
+            </a>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

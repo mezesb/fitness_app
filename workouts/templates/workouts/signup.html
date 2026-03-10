@@ -1,0 +1,63 @@
+{% extends 'workouts/base.html' %}
+{% block title %}Regisztráció – Maezy Fitness{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+
+        <div class="text-center mb-4">
+            <h1 style="font-family:'Bebas Neue',sans-serif; font-size:2.5rem; letter-spacing:2px;">
+                REGISZTRÁCIÓ
+            </h1>
+            <p style="color:var(--muted); font-size:.9rem;">Hozd létre a fiókodat és kezdj el edzeni!</p>
+        </div>
+
+        <div class="card p-4">
+            <form method="post">
+                {% csrf_token %}
+
+                {% if form.errors %}
+                <div class="alert alert-danger mb-3" style="font-size:.85rem;">
+                    {% for field in form %}
+                        {% for error in field.errors %}
+                            <div>{{ error }}</div>
+                        {% endfor %}
+                    {% endfor %}
+                    {% for error in form.non_field_errors %}
+                        <div>{{ error }}</div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                {% for field in form %}
+                <div class="mb-3">
+                    <label class="form-label">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.help_text %}
+                        <div style="font-size:.77rem; color:var(--muted); margin-top:.3rem;">{{ field.help_text }}</div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+
+                <button type="submit" class="btn btn-primary w-100 py-2 mt-2"
+                        style="font-family:'Bebas Neue',sans-serif; font-size:1.1rem; letter-spacing:1px; color:#0d0d0f;">
+                    Fiók létrehozása
+                </button>
+            </form>
+        </div>
+
+        <p class="text-center mt-3" style="color:var(--muted); font-size:.88rem;">
+            Már van fiókod?
+            <a href="{% url 'workouts:login' %}" style="color:var(--accent); text-decoration:none; font-weight:600;">
+                Jelentkezz be →
+            </a>
+        </p>
+        <p class="text-center mt-1">
+            <a href="{% url 'workouts:welcome_page' %}" style="color:var(--muted); font-size:.82rem; text-decoration:none;">
+                ← Vissza a kezdőlapra
+            </a>
+        </p>
+
+    </div>
+</div>
+{% endblock %}

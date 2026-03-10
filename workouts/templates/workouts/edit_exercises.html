@@ -1,0 +1,168 @@
+{% extends 'workouts/base.html' %}
+{% block title %}Edzés szerkesztése – Maezy Fitness{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-12 col-xl-10">
+
+        <div class="page-header">
+            <h2>{{ workout.name }}</h2>
+            <p style="color:var(--muted); margin:0; font-size:.88rem;">Gyakorlatok szerkesztése</p>
+        </div>
+
+        {% if exercises %}
+        <div class="card mb-4">
+            <div class="card-body p-0">
+                <form method="post" id="editForm">
+                    {% csrf_token %}
+                    <div class="table-responsive">
+                        <table class="table mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Gyakorlat</th>
+                                    <th style="width:110px;">Sorozatok</th>
+                                    <th>Ismétlések</th>
+                                    <th>Súly (kg)</th>
+                                    <th>Intenzitás</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for exercise in exercises %}
+                                    {% for set in exercise.sets.all %}
+                                    <tr data-exercise-id="{{ exercise.id }}">
+                                        {% if forloop.first %}
+                                            <td rowspan="{{ exercise.sets.all|length }}" style="font-weight:600; vertical-align:middle;">
+                                            {{ exercise.template.name }}
+                                            {% if exercise.previous_sets %}
+                                            <div style="font-size:.75rem; color:var(--muted); margin-top:.3rem; font-weight:400;">
+                                                Legutóbb:
+                                                {% for prev_set in exercise.previous_sets %}
+                                                {{ prev_set.repetitions }}×{{ prev_set.weight }}kg
+                                                {% if not forloop.last %} · {% endif %}
+                                                {% endfor %}
+                                            </div>
+                                                {% endif %}
+                                            </td>
+                                            <td rowspan="{{ exercise.sets.all|length }}" style="vertical-align:middle;">
+                                                <input type="number" name="set_count_{{ exercise.id }}"
+                                                       value="{{ exercise.sets.all|length }}" min="1" class="form-control form-control-sm">
+                                        </td>
+                                        {% endif %}
+                                        <td>
+                                            <input type="number" name="repetitions_{{ set.id }}"
+                                                   value="{{ set.repetitions }}" min="1" class="form-control form-control-sm">
+                                        </td>
+                                        <td>
+                                            <input type="number" name="weight_{{ set.id }}"
+                                                   value="{{ set.weight }}" step="0.5" required class="form-control form-control-sm">
+                                        </td>
+                                        <td>
+                                            <select name="intensity_{{ set.id }}" class="form-select form-select-sm">
+                                                <option value="warmup"  {% if set.intensity == "warmup"  %}selected{% endif %}>Bemelegítés</option>
+                                                <option value="light"   {% if set.intensity == "light"   %}selected{% endif %}>Gyenge</option>
+                                                <option value="medium"  {% if set.intensity == "medium"  %}selected{% endif %}>Közepes</option>
+                                                <option value="hard"    {% if set.intensity == "hard"    %}selected{% endif %}>Nehéz</option>
+                                                <option value="pr"      {% if set.intensity == "pr"      %}selected{% endif %}>Csúcs</option>
+                                            </select>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="p-3 d-flex gap-2">
+                        <button type="submit" class="btn btn-success"
+                                style="font-family:'Bebas Neue',sans-serif; letter-spacing:1px;">
+                            ✓ Mentés
+                        </button>
+                        <a href="{% url 'workouts:homepage' %}" class="btn btn-secondary">← Főoldal</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+        {% else %}
+        <div class="alert alert-info">Még nincsenek gyakorlatok hozzáadva.</div>
+        {% endif %}
+
+        <!-- Új gyakorlat hozzáadása -->
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0" style="font-family:'Bebas Neue',sans-serif; letter-spacing:1px; font-size:1.1rem;">
+                    Új gyakorlat hozzáadása
+                </h5>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <button type="submit" class="btn btn-primary" style="color:#0d0d0f; font-weight:700;">
+                        + Hozzáadás
+                    </button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll("input[name^='set_count_']").forEach(input => {
+        input.addEventListener("change", function () {
+            let exerciseId = this.name.split("_")[2];
+            let newSetCount = parseInt(this.value);
+            let table = this.closest("table").querySelector("tbody");
+            let exerciseRows = Array.from(table.querySelectorAll(`tr[data-exercise-id='${exerciseId}']`));
+            let currentSetCount = exerciseRows.length;
+
+            if (newSetCount > currentSetCount) {
+                let lastRow = exerciseRows[exerciseRows.length - 1];
+                for (let i = currentSetCount + 1; i <= newSetCount; i++) {
+                    let newRow = document.createElement("tr");
+                    newRow.setAttribute("data-exercise-id", exerciseId);
+                    newRow.innerHTML = `
+                        <td><input type="number" name="repetitions_new_${exerciseId}_${i}" value="10" min="1" class="form-control form-control-sm"></td>
+                        <td><input type="number" name="weight_new_${exerciseId}_${i}" value="" step="0.5" required class="form-control form-control-sm"></td>
+                        <td>
+                            <select name="intensity_new_${exerciseId}_${i}" class="form-select form-select-sm">
+                                <option value="warmup">Bemelegítés</option>
+                                <option value="light">Gyenge</option>
+                                <option value="medium" selected>Közepes</option>
+                                <option value="hard">Nehéz</option>
+                                <option value="pr">Csúcs</option>
+                            </select>
+                        </td>`;
+                    lastRow.insertAdjacentElement("afterend", newRow);
+                    lastRow = newRow;
+                }
+            } else {
+                for (let i = currentSetCount; i > newSetCount; i--) {
+                    let last = table.querySelector(`tr[data-exercise-id='${exerciseId}']:last-of-type`);
+                    if (last) last.remove();
+                }
+            }
+        });
+    });
+
+    document.getElementById("editForm").addEventListener("submit", function (e) {
+        let valid = true;
+        document.querySelectorAll("input[name^='weight_']").forEach(input => {
+            if (input.value.trim() === "") {
+                valid = false;
+                input.style.borderColor = "var(--accent2)";
+            } else {
+                input.style.borderColor = "";
+            }
+        });
+        if (!valid) {
+            e.preventDefault();
+            alert("Minden súly mezőt ki kell tölteni!");
+        }
+    });
+});
+</script>
+{% endblock %}
