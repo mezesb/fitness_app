@@ -1,19 +1,25 @@
 from django.urls import path
 from . import views
-from django.contrib.auth import views as auth_views
 
-app_name = 'workouts'
+app_name = "workouts"
 
 urlpatterns = [
-    path('', views.home, name='home'),
-    path('workouts/', views.workout_list, name='workout_list'),
-    path('workouts/add/', views.add_workout, name='add_workout'),
-    path('workouts/<int:workout_id>/', views.workout_detail, name='workout_detail'),
-    path('workouts/<int:pk>/update/', views.WorkoutUpdateView.as_view(), name='update_workout'),
-    path('workouts/<int:pk>/delete/', views.WorkoutDeleteView.as_view(), name='delete_workout'),
-    path('exercises/<int:pk>/update/', views.ExerciseUpdateView.as_view(), name='update_exercise'),
-    path('exercises/<int:pk>/delete/', views.ExerciseDeleteView.as_view(), name='delete_exercise'),
+    path('', views.home, name='welcome_page'),
     path('signup/', views.signup, name='signup'),
-    path('login/', auth_views.LoginView.as_view(template_name='registration/login.html'), name='login'),
+    path('login/', views.CustomLoginView.as_view(), name='login'),
+    path('logout/', views.logout_view, name='logout'),   # ← EZ KELL
 
+    path('homepage/', views.homepage, name='homepage'),
+
+    path('new_workout/', views.add_workout, name='new_workout'),
+    path('add_exercise/<int:workout_id>/', views.add_exercise, name='add_exercise'),
+    path('my_workouts/', views.my_workouts, name='my_workouts'),
+    path('workout/<int:workout_id>/', views.workout_detail, name='workout_detail'),
+
+    path('edit_exercises/<int:workout_id>/', views.edit_exercises, name='edit_exercises'),
+    path('template_edit_exercises/<int:workout_id>/', views.template_edit_exercises, name='template_edit_exercises'),
+    path('edit_template_edit_exercises/<int:workout_id>/', views.edit_template_edit_exercises, name='edit_template_edit_exercises'),
+
+    path('delete_workout/<int:pk>/', views.delete_workout, name='delete_workout'),
+    path('delete_exercise/<int:exercise_id>/', views.delete_exercise, name='delete_exercise'),
 ]
